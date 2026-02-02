@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <title>მაპატიებ?</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff);
+      margin: 0;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 2;
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background-color: #ff6fa5;
+      color: white;
+    }
+    button:hover {
+      background-color: #ff4f90;
+    }
+    .tulip {
+      position: absolute;
+      top: -50px;
+      font-size: 30px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>მაპატიებ ჩემო პრინცესა? 💖</h1>
+    <button onclick="startTulips()">კი</button>
+    <button onclick="startTulips()">კი</button>
+  </div>
+
+  <script>
+    function startTulips() {
+      document.getElementById('card').style.display = 'none';
+      for (let i = 0; i < 40; i++) {
+        createTulip();
+      }
+    }
+
+    function createTulip() {
+      const tulip = document.createElement('div');
+      tulip.className = 'tulip';
+      tulip.innerText = '🌷';
+      tulip.style.left = Math.random() * 100 + 'vw';
+      tulip.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(tulip);
+
+      setTimeout(() => {
+        tulip.remove();
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
