@@ -2,47 +2,75 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>მაპატიებ?</title>
   <style>
     body {
-      font-family: sans-serif;
+      margin: 0;
+      height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      background: linear-gradient(135deg, #ffd6e8, #fff);
-      margin: 0;
+      background: linear-gradient(135deg, #ffdee9, #fff1f7);
+      font-family: sans-serif;
       overflow: hidden;
     }
     .card {
       background: white;
-      padding: 40px;
-      border-radius: 20px;
+      padding: 30px 25px;
+      border-radius: 24px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
       z-index: 2;
+      max-width: 90%;
     }
     h1 {
-      margin-bottom: 30px;
+      font-size: 26px;
+      margin-bottom: 25px;
     }
     button {
       font-size: 18px;
-      padding: 12px 30px;
-      margin: 10px;
+      padding: 14px 32px;
+      margin: 8px;
       border: none;
-      border-radius: 30px;
+      border-radius: 999px;
       cursor: pointer;
-      background-color: #ff6fa5;
+      background: #ff5fa2;
       color: white;
     }
-    button:hover {
-      background-color: #ff4f90;
+    button:active {
+      transform: scale(0.95);
     }
-    .tulip {
-      position: absolute;
-      top: -50px;
-      font-size: 30px;
-      animation: fall linear forwards;
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #fff 0%, #ffe6f0 60%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 5;
+    }
+    .big-heart {
+      font-size: 90px;
+      animation: pulse 1.5s infinite;
+    }
+    .message {
+      font-size: 28px;
+      margin-top: 20px;
+      color: #ff3d8b;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .petal {
+      position: fixed;
+      top: -40px;
+      font-size: 26px;
+      animation: fall 5s linear forwards;
+      pointer-events: none;
     }
     @keyframes fall {
       to {
@@ -50,35 +78,69 @@
         opacity: 0.9;
       }
     }
-  </style>
+      .love-btn {
+      margin-top: 25px;
+      font-size: 20px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 999px;
+      background: #ff3d8b;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255,61,139,0.4);
+    }
+    .love-btn:active {
+      transform: scale(0.95);
+    }
+</style>
 </head>
 <body>
   <div class="card" id="card">
-    <h1>მაპატიებ ჩემო პრინცესა? 💖</h1>
-    <button onclick="startTulips()">კი</button>
-    <button onclick="startTulips()">კი</button>
+    <h1>მაპატიებ ჩემო პრინცესა? 💗</h1>
+    <button onclick="startMagic()">კი</button>
+    <button onclick="startMagic()">კი</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="big-heart">💖</div>
+    <div class="message">მადლობა რომ მაპატიე 🌷</div>
+    <button class="love-btn" onclick="showLove()">მიყვარხარ ❤️</button>
+  </div>
+    <div class="message">მადლობა რომ მაპატიე 🌷</div>
   </div>
 
   <script>
-    function startTulips() {
+    function startMagic() {
       document.getElementById('card').style.display = 'none';
-      for (let i = 0; i < 40; i++) {
-        createTulip();
+      const overlay = document.getElementById('overlay');
+      overlay.style.display = 'flex';
+
+      for (let i = 0; i < 60; i++) {
+        setTimeout(createPetal, i * 120);
       }
     }
 
-    function createTulip() {
-      const tulip = document.createElement('div');
-      tulip.className = 'tulip';
-      tulip.innerText = '🌷';
-      tulip.style.left = Math.random() * 100 + 'vw';
-      tulip.style.animationDuration = 3 + Math.random() * 3 + 's';
-      document.body.appendChild(tulip);
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.innerText = Math.random() > 0.5 ? '🌷' : '💮';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 4 + Math.random() * 3 + 's';
+      document.body.appendChild(petal);
 
-      setTimeout(() => {
-        tulip.remove();
-      }, 6000);
+      setTimeout(() => petal.remove(), 7000);
+    }
+      function showLove() {
+      document.getElementById('overlay').innerHTML = `
+        <div class="big-heart">❤️</div>
+        <div class="message">ძალიან მიყვარხარ 💕</div>
+      `;
     }
   </script>
 </body>
 </html>
+
+  </script>
+</body>
+</html>
+
